@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cetak hanya konten struk */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #struk-print, #struk-print * {
+    visibility: visible !important;
+  }
+  #struk-print {
+    position: fixed !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 58mm !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    font-family: 'Aldrich', sans-serif !important;
+  }
+  /* Mode kertas 80mm */
+  body.print-80 #struk-print {
+    width: 80mm !important;
+  }
+}
+
+@page {
+  size: auto;
+  margin: 2mm;
+}
